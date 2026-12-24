@@ -17,7 +17,7 @@ const words = p => caps.forEach((c, i) => {
 if (!calm) { try { F = window.SCENES.flight(sky, innerWidth < 760); } catch { F = null; } }
 if (!F) root.classList.add('still');
 else {
-  let first = 3, lost = false; F.ready((n, bad) => { if (bad && first) { lost = true; flyOn = false; F = null; root.classList.remove('flying'); root.classList.add('still'); return; } if (!lost && first && !--first) { root.classList.add('flying'); F.more(); } });
+  let lost = false; F.ready.then(() => root.classList.add('flying'), () => { lost = true; flyOn = false; F = null; root.classList.add('still'); });
   const t0 = performance.now(); let last = 0;
   const loop = t => {
     if (lost) return;

@@ -9,7 +9,9 @@ It is a plain static site. GitHub Pages serves the `main` branch as it is.
 - `app.js` runs the scrolling, the thesis story and the small project demos.
 - `scenes.min.js` draws the two 3D scenes: the flight from space and the thesis map. It is built from `src`.
 - `study-data.js` holds the pollution scores, 52 districts by 72 months, from the [galamsey-monitoring](https://github.com/Wayne3615/galamsey-monitoring) repository, with simplified district outlines.
-- `img` and `fonts` hold the pictures and the fonts.
+- `img` and `fonts` hold the pictures and the fonts. The flight loads the small `-t` pictures first, then the sharper ones.
+
+After changing `site.css`, `app.js` or `scenes.min.js`, raise the `?v=` number beside its name in `index.html`, so returning visitors get the new file.
 
 To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
 

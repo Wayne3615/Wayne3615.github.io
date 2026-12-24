@@ -31,9 +31,11 @@ const NOISE = 'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*437
 export function flight(box, small) {
   const gl = new WebGLRenderer({antialias: true, alpha: false, powerPreference: 'high-performance'});
   gl.setPixelRatio(Math.min(small ? 2 : 1.75, devicePixelRatio)); box.append(gl.domElement); gl.autoClear = false;
-  const scene = new Scene(), cam = new PerspectiveCamera(36, 1, .001, 50), T = new TextureLoader(), s = small ? '-s' : '';
-  let onLoad = () => {}, left = 0; const later = [];
-  const tex = (n, color = true) => { left++; const t = T.load('img/' + n + '.webp', () => { left--; gl.initTexture(t); onLoad(n); }, undefined, () => { left--; onLoad(n, true); }); t.colorSpace = color ? SRGBColorSpace : NoColorSpace; t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy()); t.minFilter = LinearMipmapLinearFilter; t.wrapS = t.wrapT = ClampToEdgeWrapping; return t; };
+  const scene = new Scene(), cam = new PerspectiveCamera(36, 1, .001, 50), T = new TextureLoader();
+  // Pictures arrive in two passes: small ones first, so the flight can start quickly, then sharper ones, one at a time.
+  const get = (n, color, wrap) => new Promise((ok, no) => { const t = T.load('img/' + n + '.webp', () => { gl.initTexture(t); ok(t); }, undefined, no); t.colorSpace = color ? SRGBColorSpace : NoColorSpace; t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy()); t.minFilter = LinearMipmapLinearFilter; t.wrapS = wrap ? RepeatWrapping : ClampToEdgeWrapping; t.wrapT = ClampToEdgeWrapping; });
+  const put = (u, n, color = true, wrap = false) => get(n, color, wrap).then(t => { const old = u.value; u.value = t; if (old) old.dispose(); });
+  const slots = [];
   const SUN = at(-46, 20).normalize(), U = {sun: {value: SUN}, haze: {value: 0}, hazeCol: {value: new Color('#c7a878')}, range: {value: 1}, day: {value: 0}, time: {value: 0}};
 
   // stars
@@ -44,8 +46,7 @@ export function flight(box, small) {
   stars.renderOrder = -10; stars.frustumCulled = false; scene.add(stars);
 
   // whole Earth, with city lights on the night side
-  const day = tex('earth' + s), night = tex('night', false), cloud = tex('clouds', false); cloud.wrapS = RepeatWrapping;
-  const globe = new Mesh(new SphereGeometry(1, 160, 100), new ShaderMaterial({transparent: true, depthTest: false, depthWrite: false, uniforms: {...U, d: {value: day}, n: {value: night}, c: {value: cloud}, cl: {value: 1}},
+  const globe = new Mesh(new SphereGeometry(1, 160, 100), new ShaderMaterial({transparent: true, depthTest: false, depthWrite: false, uniforms: {...U, d: {value: null}, n: {value: null}, c: {value: null}, cl: {value: 1}},
     vertexShader: 'varying vec2 u;varying vec3 w,p;void main(){u=uv;w=normalize(position);vec4 q=modelMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
     fragmentShader: `uniform sampler2D d,n,c;uniform vec3 sun;uniform float cl,time;varying vec2 u;varying vec3 w,p;
     void main(){vec3 v=normalize(cameraPosition-p);float l=dot(w,sun),t=mix(1.,smoothstep(-.08,.75,l),cl);vec3 a=texture2D(d,u).rgb;float sea=smoothstep(.0,.06,a.b-a.r*1.05);
@@ -75,7 +76,7 @@ export function flight(box, small) {
       fragmentShader: `uniform sampler2D t;uniform float o,f,haze,range;uniform vec3 hazeCol;varying vec2 u;varying float z;void main(){vec2 e=smoothstep(0.,f,u)*smoothstep(0.,f,1.-u);float a=e.x*e.y*o;if(a<.004)discard;vec3 c=texture2D(t,u).rgb;float g=1.-exp(-pow(z/range,1.35));c=mix(c,hazeCol,g*haze);gl_FragColor=vec4(c,a);
       #include <colorspace_fragment>
       }`});
-    later.push(() => { m.uniforms.t.value = tex(name + s); if (hname) m.uniforms.h.value = tex(hname, false); });
+    slots.push([m.uniforms.t, name]); if (hname) slots.push([m.uniforms.h, hname, false]);
     const mesh = new Mesh(g, m); mesh.position.copy(o); mesh.renderOrder = order; mesh.frustumCulled = false; mesh.userData = {near, far}; scene.add(mesh); return mesh;
   };
   const patches = [
@@ -105,11 +106,19 @@ export function flight(box, small) {
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const km = alt / KM; stars.position.copy(cam.position); stars.material.uniforms.o.value = ss(700, 5000, km);
     globe.material.uniforms.cl.value = ss(2200, 9000, km); U.time.value = time; air.material.uniforms.o.value = ss(150, 3000, km); air.visible = km > 160;
-    patches.forEach(m => { const f = 1 - ss(m.userData.near, m.userData.far, km); m.visible = f > .003 && !!(m.material.uniforms.t.value && m.material.uniforms.t.value.image); m.material.uniforms.o.value = f; m.material.uniforms.k.value = 3.2 * (1 - ss(40, 130, km)); });
+    patches.forEach(m => { const f = 1 - ss(m.userData.near, m.userData.far, km); m.visible = f > .003 && !!m.material.uniforms.t.value; m.material.uniforms.o.value = f; m.material.uniforms.k.value = 3.2 * (1 - ss(40, 130, km)); });
     globe.visible = km > 40; const low = 1 - ss(16, 75, km); U.haze.value = low * .82; U.range.value = d * mix(9, 4.6, low); sky.visible = low > .01 && o.tilt > 24; sky.material.uniforms.o.value = low; sky.material.uniforms.up.value.copy(v.copy(cam.position).normalize()); sky.material.uniforms.dip.value = Math.sqrt(2 * alt) * .8;
     gl.setClearColor('#05070d', 1); gl.clear(); gl.render(scene, cam); return o;
   }
   // screen position of a place, for labels
   const spot = (lon, lat) => { at(lon, lat, 1, v); const f = v.dot(cam.position) > 1; v.project(cam); return {x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, on: f && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1}; };
-  return {draw, size, spot, ready: f => { onLoad = f; }, left: () => left, more: () => later.splice(0).forEach(f => f()), gl};
+  const E = globe.material.uniforms, t0 = performance.now();
+  const ready = Promise.all([put(E.d, 'earth-t'), put(E.n, 'night-t', false), put(E.c, 'clouds-t', false, true)]);
+  ready.then(async () => {
+    await Promise.allSettled(slots.map(([u, n, color]) => put(u, n + '-t', color)));
+    const slow = performance.now() - t0 > 2200 || !!(navigator.connection && navigator.connection.saveData), mid = small || slow ? '-s' : '';
+    const jobs = [[E.d, 'earth' + mid], ...slots.map(([u, n, color]) => [u, color === false ? n : n + mid, color]), [E.c, 'clouds', false, true], [E.n, 'night', false]];
+    for (const j of jobs) await put(...j).catch(() => {});
+  }).catch(() => {});
+  return {draw, size, spot, ready, gl};
 }

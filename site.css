@@ -1,4 +1,4 @@
-@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2?v=2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--space:#05070d;--forest:#0d150f;--ink:#16201a;--mist:#e6ece1;--paper:#f7f9f4;--gold:#f0cf7a;--clay:#b5502a;--leaf:#2f5a3c;--sea:#0a2036;--gut:clamp(20px,5.4vw,88px);--serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ button,.button{font:600 1rem/1 var(--sans);cursor:pointer;border:0;border-radius
 
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:0 var(--gut);height:62px;color:#fff;transition:background .4s}
 .bar.solid{background:rgba(10,17,12,.9);backdrop-filter:blur(10px)}
-.bar .name{font:500 1.25rem/1 var(--serif);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.bar.named .name{opacity:1;visibility:visible}
+.bar .name{font:400 1.25rem/1 var(--serif);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.bar.named .name{opacity:1;visibility:visible}
 .bar nav{display:flex;gap:clamp(16px,2.4vw,34px)}.bar nav a{text-decoration:none;font-weight:500;font-size:1rem;padding:10px 0;text-shadow:0 0 14px rgba(0,0,0,.5)}.bar nav a:hover{text-decoration:underline}
 
 /* opening flight */
