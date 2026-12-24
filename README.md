@@ -2,18 +2,28 @@
 
 The personal website of Stephen Wezena, live at https://wayne3615.github.io/.
 
-It is a plain static site with no build step. GitHub Pages serves the `main` branch as it is.
+It is a plain static site. GitHub Pages serves the `main` branch as it is.
 
 - `index.html` holds all the text.
-- `assets/site.css` holds the styles. The colours are named at the top.
-- `assets/site.js` draws the hero grid, the maps and the charts.
-- `assets/study-data.js` holds the pollution scores, 52 districts by 72 months, from the [galamsey-monitoring](https://github.com/Wayne3615/galamsey-monitoring) repository, with simplified district outlines.
-- `assets/img` and `assets/fonts` hold the drawings and the fonts.
+- `site.css` holds the styles. The colours are named at the top.
+- `app.js` runs the scrolling, the thesis story and the small project demos.
+- `scenes.min.js` draws the two 3D scenes: the flight from space and the thesis map. It is built from `src`.
+- `study-data.js` holds the pollution scores, 52 districts by 72 months, from the [galamsey-monitoring](https://github.com/Wayne3615/galamsey-monitoring) repository, with simplified district outlines.
+- `img` and `fonts` hold the pictures and the fonts.
 
 To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
+Text, styles and `app.js` can be edited directly. Only a change in `src` needs a rebuild:
+
+    npm install --no-save three@0.188.0 esbuild@0.28.2
+    npx esbuild src/main.js --bundle --minify --format=iife --outfile=scenes.min.js
+
+The small project demos are illustrations and don't show real model output. The thesis map and scores use the thesis data.
+
 ## Credits
 
-- Fonts: Ojuju and Atkinson Hyperlegible Next, both under the SIL Open Font License. The licences are in `assets/fonts`.
+- Earth pictures: NASA Blue Marble and Black Marble, by way of the [three-globe](https://github.com/vasturiano/three-globe) examples.
+- Ghana pictures: Copernicus Sentinel-2 data, 2018 to 2026, changed for display, and the [ESA WorldCover](https://esa-worldcover.org/) 2021 mosaic, CC BY 4.0.
+- Terrain: Copernicus DEM, 30 m, with heights exaggerated.
 - District outlines: geoBoundaries, CC BY 4.0, merged to the 2012 districts used in the thesis.
-- Satellite data: modified Copernicus Sentinel data, 2019 to 2024, through Google Earth Engine.
+- Fonts: Newsreader and Instrument Sans, SIL Open Font License. 3D library: three.js, MIT. The licences are in `licences`.

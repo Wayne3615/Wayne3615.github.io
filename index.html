@@ -1,328 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="still">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stephen Wezena, data scientist and engineer</title>
-<meta name="claude:search" content="Personal website and portfolio of Stephen Wezena, a data scientist and electronics engineer in Accra, Ghana. It opens with an interactive woven-looking grid of satellite air data linked to a map, then covers an MSc thesis on air pollution and illegal gold mining, fieldwork, projects, experience and contact details. Indigo, sky blue and gold.">
-<meta name="description" content="Stephen Wezena is a data scientist and electronics engineer in Accra, Ghana, with an MSc thesis on satellite data, machine learning and air pollution. He is looking for a PhD in AI and machine learning.">
+<meta name="description" content="Stephen Wezena is a data scientist and electronics engineer in Accra, Ghana, looking for a PhD in AI and machine learning. See the MSc thesis as a 3D map, project demos, work and study.">
 <link rel="canonical" href="https://wayne3615.github.io/">
-<meta name="theme-color" content="#1a2468">
+<meta name="theme-color" content="#05070d">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wayne3615.github.io/">
 <meta property="og:title" content="Stephen Wezena">
-<meta property="og:description" content="I build machine learning models, then try to prove them wrong.">
-<meta property="og:image" content="https://wayne3615.github.io/assets/img/share.png">
+<meta property="og:description" content="Data scientist and engineer. I build machine learning for messy, real-world data, and I’m looking for a PhD in AI.">
+<meta property="og:image" content="https://wayne3615.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Stephen Wezena beside the Earth seen from space, with Africa facing the viewer.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/ojuju.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Stephen Wevawor Wezena","alternateName":"Stephen Wezena","url":"https://wayne3615.github.io/","jobTitle":"Data scientist and electronics engineer","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Ghana"},{"@type":"CollegeOrUniversity","name":"All Nations University"}],"sameAs":["https://github.com/Wayne3615","https://www.linkedin.com/in/stephen-wezena-3790492b6"]}
-</script>
+<script>document.documentElement.classList.remove('still')</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/poster.webp" as="image" media="(min-aspect-ratio:1/1)">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Stephen Wevawor Wezena","alternateName":"Stephen Wezena","url":"https://wayne3615.github.io/","jobTitle":"Data scientist and electronics engineer","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Ghana"},{"@type":"CollegeOrUniversity","name":"All Nations University"}],"sameAs":["https://github.com/Wayne3615","https://www.linkedin.com/in/stephen-wezena-3790492b6"]}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#story">Skip the opening flight</a>
+<header class="bar"><a class="name" href="#fly">Stephen Wezena</a><nav aria-label="Main"><a href="#story">Thesis</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></header>
+<main>
 
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="#main"><img src="assets/img/favicon.svg" alt="" width="32" height="32">Stephen Wezena</a>
-    <nav aria-label="Main">
-      <a href="#research">Research</a>
-      <a href="#fieldwork">Fieldwork</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a class="last" href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<section id="fly">
+<div class="stick">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-tall.webp"><img class="poster" src="img/poster.webp" width="1440" height="900" alt="The Earth seen from space, with Africa facing the viewer." fetchpriority="high"></picture>
+<div id="sky" aria-hidden="true"></div>
+<div class="pin" data-pin="-0.19,5.58,.37,.42,.60,.66" aria-hidden="true"><span>Accra</span></div>
+<div class="pin" data-pin="-1.62,6.69,.50,.56,.73,.78" aria-hidden="true"><span>Kumasi</span></div>
+<div class="pin" data-pin="-1.665,6.20,.75,.80,.90,.94" aria-hidden="true"><span>Obuasi</span></div>
+<div class="cap one" data-at="-1,-1,.03,.14"><h1>Stephen<br>Wezena</h1>
+<p>Data scientist and engineer. I build machine learning for messy, real-world data, and I’m looking for a PhD in AI.</p>
+<p class="acts"><a class="button" href="mailto:stevenwezena@gmail.com">Email me</a><a href="https://github.com/Wayne3615/galamsey-monitoring/blob/main/thesis/Wezena_MSc_Thesis.pdf">Read my thesis (PDF)</a></p>
+<p class="hint">Scroll to fly in</p></div>
+<div class="cap two" data-at=".36,.42,.53,.60"><h2>I’m based in Accra, Ghana</h2><p>I trained as an electronics engineer, then completed an MSc in Data Science at the University of Ghana. I collect data on foot and from satellites.</p></div>
+<div class="cap three" data-at=".71,.77,.86,.91"><h2>The gold threads are rivers</h2><p>Their banks have been stripped bare, much of it by gold mining. You can see it from space. My thesis asked whether you can also see it in the air.</p></div>
+<div class="cap four" data-at=".93,.985,2,3"><h2>Does gold mining show up in the air?</h2></div>
+</div>
+</section>
+<figure class="alt"><img src="img/offin.webp" width="2400" height="1548" alt="Satellite picture of southern Ghana. Gold-coloured rivers of stripped ground branch through dark green forest." loading="lazy"><figcaption>The gold threads are rivers near Obuasi, Ghana, with their banks stripped bare, much of it by gold mining. My thesis asked whether that also shows up in the air.</figcaption></figure>
 
-<main id="main">
-
-<section class="hero" aria-labelledby="headline">
-  <div class="wrap">
-    <h1 id="headline">I build machine learning models, then try to prove them wrong.</h1>
-    <div class="intro">
-      <p>I’m Stephen Wezena, a data scientist and electronics engineer in Accra, Ghana. I’ve completed an MSc in Data Science at the University of Ghana, and I’m looking for a PhD in AI and machine learning.</p>
-      <p class="actions">
-        <a class="button" href="mailto:stevenwezena@gmail.com">Email me</a>
-        <a href="https://github.com/Wayne3615/galamsey-monitoring/blob/main/thesis/Wezena_MSc_Thesis.pdf">Read my thesis (PDF)</a>
-      </p>
-    </div>
-  </div>
-
-  <figure class="loom" id="loom">
-    <div class="cloth">
-      <div class="cloth-area" id="cloth">
-        <canvas id="cells" aria-hidden="true"></canvas>
-        <div class="col" id="col" aria-hidden="true"></div>
-        <div class="row" id="row" aria-hidden="true"></div>
-        <div class="tip" id="cell" aria-hidden="true"></div>
-        <input type="range" id="month" min="0" max="71" value="71" aria-label="Month shown on the map">
-      </div>
-      <div class="years" aria-hidden="true"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span></div>
-    </div>
-    <div class="map-side">
-      <svg id="map" role="img" aria-label="Map of 52 districts in southern Ghana, coloured by pollution score for the chosen month"></svg>
-    </div>
-    <figcaption>
-      <p>The air over southern Ghana, from my MSc thesis. Each row is one of 52 districts, north at the top, and each column is a month. Brighter squares had more dust, smoke and gas, as seen by the Sentinel-5P satellite. The bright bands are dry seasons.</p>
-      <div class="scale" aria-hidden="true"><span>Cleaner</span><i></i><span>More polluted</span></div>
-    </figcaption>
-    <div class="readout">
-      <p id="now"><strong>December 2024</strong><span>Average score</span></p>
-      <button type="button" id="play" aria-pressed="false">Play six years</button>
-    </div>
-  </figure>
+<section id="story" data-step="0" aria-label="Thesis">
+<div class="scene">
+<div id="relief" role="img" aria-label="Three-dimensional map of 52 districts in southern Ghana. Taller districts had more air pollution."></div>
+<div class="tag3" data-of="Kumasi Metropolitan"><span><b>Kumasi</b>2nd of 52 for pollution</span></div>
+<div class="tag3 gold" data-of="Amansie West"><span><b>Amansie West</b>1st for mining, 24th for pollution</span></div>
+<div id="tip" hidden></div>
+<div id="score"><p class="cap3">Share of the variation explained (R²)</p>
+<div class="b bad"><span>First try, with a leak</span><i style="--v:.93"></i><b>0.93</b></div>
+<div class="b real"><span>XGBoost on months it had never seen</span><i style="--v:.35"></i><b>0.35</b></div>
+<div class="b"><span>Just repeating last year</span><i style="--v:.32"></i><b>0.32</b></div></div>
+<div class="time"><div class="ctl"><button type="button" id="play">Pause</button><strong id="now">December 2021</strong></div>
+<div class="tl"><div id="spark"></div><input type="range" id="month" min="0" max="71" value="35" aria-label="Month"></div></div>
+</div>
+<div class="steps">
+<article class="step"><div><h2>52 districts, 72 months</h2><p>Illegal gold mining, called galamsey, has stripped river valleys across southern Ghana. For my MSc thesis I joined satellite readings of the land and the air for every month from 2019 to 2024.</p><p>Each block is a district. Taller and brighter means dirtier air.</p></div></article>
+<article class="step long"><div><h2>Every dry season, the haze comes back</h2><p>Around December to February, dust and smoke rise across the whole south at once. In the 2024 test months, about 77% of the movement was shared by every district.</p><p>So a model has to separate mining from the weather everyone shares.</p></div></article>
+<article class="step"><div><h2>The most mined place isn’t the most polluted</h2><p>Gold marks the seven districts with the largest mining area. Height is now each district’s six-year average.</p><p>Amansie West has the most mining, about 68 km², yet it ranks 24th. The highest scores sit around Kumasi, where traffic, industry and burning can add up.</p></div></article>
+<article class="step"><div><h2>Downwind of mining, the air is hazier</h2><p>In my preferred model, dust and smoke in a district rise when the wind blows in from likely mining areas.</p><p>The link is small and some tests disagree, so I call mining a contribution and not the main cause.</p><p class="fine">The drifting dust here is an illustration.</p></div></article>
+<article class="step"><div><h2>My first score was too good</h2><p>An early model scored 0.93 because it could see part of the answer. I found the leak, fixed it, and tested again on months the model had never seen.</p><p>The honest score is 0.35, just ahead of repeating last year’s values. I kept the honest one.</p></div></article>
+<article class="step last"><div><h2>Try it yourself</h2><p>Move through the months, drag the map to turn it, and touch or point at a district to see its score.</p><p class="links"><a href="https://github.com/Wayne3615/galamsey-monitoring/blob/main/thesis/Wezena_MSc_Thesis.pdf">Read the thesis (PDF)</a><a href="https://github.com/Wayne3615/galamsey-monitoring">See the code and data</a></p></div></article>
+</div>
 </section>
 
-<section class="research" id="research" aria-labelledby="research-h">
-  <div class="wrap">
-    <h2 id="research-h">Can satellites see the air pollution from illegal gold mining?</h2>
-    <div class="lead">
-      <div>
-        <p>In Ghana, illegal small-scale gold mining is called galamsey. The stripped land and brown rivers are easy to see. What it does to the air is less well known, because ground monitoring is uneven.</p>
-        <p>For my thesis I joined six years of readings from two satellites, Sentinel-2 for the land and Sentinel-5P for the air, into one record of 3,744 district-months. I built a pollution score from the air readings, trained models to predict it from the land, and tested how much of it could be tied to mining.</p>
-      </div>
-      <dl>
-        <div><dt>Thesis grade</dt><dd>A</dd></div>
-        <div><dt>Supervisors</dt><dd>Prof. Solomon Mensah and Prof. Michael K.&nbsp;Kolugu</dd></div>
-        <div><dt>Read it</dt><dd><a href="https://github.com/Wayne3615/galamsey-monitoring/blob/main/thesis/Wezena_MSc_Thesis.pdf">Thesis, 130 pages (PDF)</a><br><a href="https://github.com/Wayne3615/galamsey-monitoring">Code, data and dashboard on GitHub</a></dd></div>
-      </dl>
-    </div>
-  </div>
+<section class="ba" aria-label="Before and after">
+<div class="compare">
+<img src="img/offin-2025.webp" width="1800" height="987" loading="lazy" alt="Satellite picture from February 2025. Dense gold branches of stripped ground reach out from the rivers across the forest.">
+<img class="was" src="img/offin-2018.webp" width="1800" height="987" loading="lazy" alt="The same area in January 2018, with fewer and thinner gold threads.">
+<span class="tag l">January 2018</span><span class="tag r">February 2025</span><i class="edge" aria-hidden="true"></i>
+<input type="range" min="0" max="100" value="50" aria-label="Slide between January 2018 and February 2025">
+</div>
+<div class="wrap over"><h2>Seven years, one river basin</h2><p>The Offin near Obuasi. Drag to compare.</p></div>
 </section>
 
-<section class="threw" aria-labelledby="threw-h">
-  <div class="wrap">
-    <h2 id="threw-h">Two results I threw out</h2>
-    <div class="pair">
-      <article>
-        <figure aria-label="Model score R squared: 0.93 in the early model, 0.35 after removing the leak">
-          <div class="big"><s>0.93</s><b>0.35</b></div>
-          <div class="ruler" aria-hidden="true"><i class="kept" style="width:35%"></i><i class="gone" style="left:35%;width:58%"></i></div>
-          <figcaption>Share of the variation the model explained (R²), before and after</figcaption>
-        </figure>
-        <h3>A score that was too good</h3>
-        <p>An early model reached an R² of 0.93. Its inputs included the same dust and gas readings that the pollution score is built from, so it was partly reading its own answers. I took them out and tested only on later months it had never seen. The honest figure is 0.35.</p>
-      </article>
-      <article>
-        <figure>
-          <div class="chart" id="green"></div>
-          <figcaption>Average greenness (NDVI) across the 52 districts</figcaption>
-        </figure>
-        <h3>A forest that seemed to vanish</h3>
-        <p>My first satellite export showed vegetation collapsing after 2021. The land had not changed that way. A new processing version had shifted the pixel values from January 2022, and one fully clouded month had been saved as zeros. I extracted everything again, and the decline disappeared.</p>
-      </article>
-    </div>
-  </div>
+<section id="projects">
+<div class="wrap head"><h2>Things I’ve built</h2><p>The thesis is one example. I like problems where the data is messy and the answer has to be honest. These small demos run in your browser.</p></div>
+<div class="mosaic">
+<article class="t quake"><div class="pic" id="quake"><p class="say" aria-live="polite">Listening</p></div><div class="tx"><h3>Earthquake detector</h3><p>Vibration sensors on a microcontroller, with MATLAB filtering to cut false alarms. My BEng final-year project.</p><p class="btns"><button type="button" id="slam">Slam a door</button><button type="button" id="shake">Shake the ground</button></p><p class="fine">A simulation of the idea.</p></div></article>
+<article class="t caption"><div class="pic" id="caption"><img src="img/accra.webp" width="2000" height="1238" loading="lazy" alt="Satellite picture of Accra and the sea, with ships waiting offshore."><p class="typed" aria-hidden="true"></p></div><div class="tx"><h3>Image captioning with attention</h3><p>A MobileNetV2 encoder reads the picture and an LSTM decoder writes the caption, looking at a different part for each word. MSc coursework.</p><p class="fine">I placed the highlights by hand to show the idea.</p></div></article>
+<article class="t house"><div class="pic" id="house"></div><div class="tx"><h3>Who works with whom in Parliament</h3><p>A network of bills co-sponsored by Ghana’s 275 Members of Parliament. With 4,159 links, a member is tied to about 30 others on average. MSc coursework.</p><p class="fine">The counts are real. The links drawn here are random.</p></div></article>
+<article class="t sugar"><div class="pic" id="sugar"></div><div class="tx"><h3>Early diabetes prediction</h3><p>Logistic regression and XGBoost compared with two deep learning models, using eight measurements per person. MSc project, team of three.</p></div></article>
+<article class="t nation"><div class="pic" id="nation"><img src="img/ghana.webp" width="820" height="1169" loading="lazy" alt="Ghana cut out of a satellite picture, green in the south and sandy in the north."></div><div class="tx"><h3>Ghana health and education survey</h3><p>An analysis in R of national survey data, with district maps and regression. MSc project, team of five.</p></div></article>
+<article class="t feed"><div class="pic" id="feed"></div><div class="tx"><h3>Krestwave</h3><p>A social app that ranks content, for Android and the web, built with Flutter and Supabase. I’m the founder, and it’s still in development.</p></div></article>
+</div>
 </section>
 
-<section class="kept-findings" aria-labelledby="kept-h">
-  <div class="wrap">
-    <h2 id="kept-h">Four findings I stand behind</h2>
-
-    <div class="pair">
-      <article>
-        <figure>
-          <div class="bars" id="bars">
-            <div><span>Calendar only</span><i style="--v:.19"></i><b>0.19</b></div>
-            <div><span>Same month last year</span><i style="--v:.32"></i><b>0.32</b></div>
-            <div class="on"><span>Land and calendar</span><i style="--v:.35"></i><b>0.35</b></div>
-          </div>
-          <figcaption>Share of the variation explained (R²), April to December 2024. The calendar-only figure is an average of five runs.</figcaption>
-        </figure>
-        <h3>Land data helps, but most of the swing is regional</h3>
-        <p>Adding land data to the calendar lifts R² from 0.19 to 0.35, and the model ranks district-months well (Spearman 0.78). Repeating last year’s value scores 0.32, and in 2023 it beat my model, so I don’t claim it forecasts every year. About 77% of the movement is all 52 districts rising and falling together.</p>
-      </article>
-      <article>
-        <figure>
-          <div class="chart" id="wind"></div>
-          <figcaption>Change in aerosol linked to mining in each direction, in standard deviations, with 95% intervals</figcaption>
-        </figure>
-        <h3>Aerosol rises when wind blows in from mining areas</h3>
-        <p>In my preferred model, a district’s aerosol goes up with the likely mining area upwind of it (p = 0.001). Mining downwind or off to the side shows no such link. Some other tests disagree, including one that handles weather differently, so I claim a small, detectable contribution and not the main cause.</p>
-      </article>
-    </div>
-
-    <article class="wide">
-      <figure class="foot-fig">
-        <svg id="foot" role="img" aria-label="Map of average pollution score, 2019 to 2024, with circles for the seven largest mining footprints. The brightest districts are around Kumasi. The largest circle is over Amansie West, further south-west."></svg>
-        <figcaption>
-          <div class="scale" aria-hidden="true"><span>0.26</span><i></i><span>0.39</span></div>
-          <p>Average pollution score, 2019 to 2024. Circles show the seven largest mapped mining footprints. They come from a bare-soil rule that has not been checked on the ground.</p>
-        </figcaption>
-      </figure>
-      <div>
-        <h3>The most mined districts are not the most polluted</h3>
-        <p>Amansie West has by far the largest mining footprint, about 68 km², yet it ranks 24th of 52 for pollution. The highest scores sit around Kumasi, where traffic, industry and burning can add up.</p>
-        <p>Finding illegal mines and deciding where to measure the air people breathe are different questions. They need different maps.</p>
-        <details>
-          <summary>All 52 districts, ranked</summary>
-          <div class="table"><table id="ranks"><thead><tr><th scope="col">Rank</th><th scope="col">District</th><th scope="col">2019</th><th scope="col">2024</th><th scope="col">Average</th></tr></thead><tbody></tbody></table></div>
-        </details>
-      </div>
-    </article>
-
-    <article class="wide flip">
-      <div>
-        <h3>The 2021 crackdown left no measurable drop</h3>
-        <p>I compared the 17 least green districts with the other 35, before and after the July 2021 crackdown on illegal mining. No version of the test found a supported reduction.</p>
-        <p>The regional average rose from 0.207 to 0.351, but weather, dust and other activity changed too, so I don’t blame the policy for the rise.</p>
-      </div>
-      <figure>
-        <div class="chart" id="trend"></div>
-        <figcaption>Average pollution score of all 52 districts by month. Shaded bands are dry seasons, November to March.</figcaption>
-      </figure>
-    </article>
-
-    <details class="method">
-      <summary>How the study was done, and its limits</summary>
-      <div class="cols">
-        <div>
-          <h3>Data</h3>
-          <p>Cloud-masked monthly Sentinel-2 composites gave greenness, bare soil, water and moisture. Sentinel-5P gave aerosol, nitrogen dioxide and sulphur dioxide. Google Earth Engine averaged each over 52 districts, 30 in Ashanti and 22 in Western, for 72 months. Cloud hid 18% of the land readings, and I filled those with the last clear month and flagged them.</p>
-        </div>
-        <div>
-          <h3>Score</h3>
-          <p>The pollution score is 50% aerosol, 30% nitrogen dioxide and 20% sulphur dioxide, each scaled from 0 to 1. It ranks places and months against each other. It is not a health standard or a ground reading.</p>
-        </div>
-        <div>
-          <h3>Models</h3>
-          <p>Random Forest and XGBoost used 12 land and calendar inputs. I trained on January 2019 to June 2023, tuned on the next nine months, and tested on April to December 2024. SHAP showed that the year and season matter most, with bare soil the strongest land input.</p>
-        </div>
-        <div>
-          <h3>Tests</h3>
-          <p>I compared each district with itself over time, shuffled bare soil among districts 300 times, controlled for fires, checked wind direction, and used difference-in-differences for the crackdown.</p>
-        </div>
-        <div>
-          <h3>Limits</h3>
-          <p>Bare soil also comes from farms, roads and building. I had no concession records, so licensed and illegal mines can’t be told apart. Ground sensors are the next step.</p>
-        </div>
-      </div>
-    </details>
-  </div>
+<section id="work">
+<div class="wrap">
+<h2>Where I’ve worked</h2>
+<article class="big"><div class="tx"><p class="when">October 2025 to now</p><h3>Research Assistant, Generation-H Project</h3><p>I’m one of 22 data collectors on a multi-country study of adolescent health. I also check and clean the data.</p>
+<ul class="key"><li class="h"><b>Over 360</b> households surveyed, in teams of two</li><li class="o"><b>Over 160</b> faith groups and schools, in teams of five</li></ul></div><div class="pic" id="visits" role="img" aria-label="520 small marks, one for each of 360 households and 160 organisations."></div></article>
+<div class="trio">
+<article class="keys"><div class="pic" id="keys" role="img" aria-label="A keyboard with keys lighting up, above two bars. The group who practised with a game improved about 20% more."></div><div class="tx"><p class="when">2023 to now</p><h3>IT Teacher, LEAP for Youth, Accra</h3><p>Hardware, software, Scratch coding and internet safety, from primary 5 to senior high school. I ran a two-week randomised trial with 50 students. The group who practised typing with a game improved about 20% more.</p></div></article>
+<article class="voice"><div class="pic" id="voice" role="img" aria-label="A sound wave turning into lines of text."></div><div class="tx"><p class="when">2026</p><h3>Research transcriber, health research teams</h3><p>Interviews and focus groups in Twi and English, transcribed and translated for analysis.</p></div></article>
+<article class="tv"><div class="pic shot"><img data-drift src="img/accrac.webp" width="1400" height="933" loading="lazy" alt="Central Accra and the coast from above."><span class="lab">Central Accra from space</span></div><div class="tx"><p class="when">2021 to 2022</p><h3>National Service, Health TV, Ministry of Health</h3><p>Fault-finding and maintenance on IT systems and broadcast equipment.</p></div></article>
+</div>
+<h2 class="mid">Where I’ve studied</h2>
+<div class="study">
+<article><div class="pic shot"><img data-drift src="img/legon.webp" width="1200" height="800" loading="lazy" alt="The University of Ghana campus at Legon from above, a green hill inside the city."><span class="lab">The Legon campus from space</span></div><div class="tx"><p class="when">2025 to 2026</p><h3>MSc Data Science, University of Ghana</h3><p>All courses and the thesis are complete, with an A for the thesis. The degree will be conferred in February 2027.</p></div></article>
+<article><div class="pic shot"><img data-drift src="img/kofo.webp" width="1200" height="800" loading="lazy" alt="Koforidua from above, a town beside forested hills."><span class="lab">Koforidua from space</span></div><div class="tx"><p class="when">2017 to 2023</p><h3>BEng Electronics and Communications Engineering, All Nations University, Koforidua</h3><p>Circuits, signals, communications and embedded systems.</p></div></article>
+</div>
+<h2 class="mid">What I work with</h2>
+<dl><div><dt>Programming</dt><dd>Python, R, SQL, Stata, Git</dd></div><div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, SHAP</dd></div><div><dt>Statistics</dt><dd>Panel regression, difference-in-differences, randomised trials</dd></div><div><dt>Satellite data</dt><dd>Google Earth Engine, Sentinel-2, Sentinel-5P</dd></div><div><dt>Hardware and apps</dt><dd>MATLAB, microcontrollers, Flutter, Supabase, Streamlit</dd></div><div><dt>Languages</dt><dd>English, Twi, Hausa, Kasem</dd></div></dl>
+</div>
 </section>
 
-<section class="field" id="fieldwork" aria-labelledby="field-h">
-  <div class="wrap">
-    <h2 id="field-h">I also collect data in person</h2>
-    <figure class="visits">
-      <img src="assets/img/visits.svg" alt="" width="1240" height="234">
-      <figcaption><span>Over 360 households</span><span>Over 160 faith groups and schools</span></figcaption>
-    </figure>
-    <div class="trio">
-      <article>
-        <h3>Generation-H</h3>
-        <p>Each square above is a visit my teams made for this multi-country study of adolescent health. I’m one of 22 data collectors across two districts. I also check and clean the survey data in SurveyCTO, KoboToolbox and Excel.</p>
-      </article>
-      <article>
-        <h3>A trial in my own classroom</h3>
-        <p>I randomly assigned 50 of my IT students to two groups for two weeks. One practised typing with a game, and the other used standard Microsoft Word exercises. The game group’s typing speed improved about 20% more.</p>
-      </article>
-      <article>
-        <h3>Teaching</h3>
-        <p>Since 2023 I’ve taught IT at LEAP for Youth in Accra, from primary 5 to senior high school: hardware, software, Scratch coding and internet safety. I also led a computer lab upgrade covering more than 20 devices.</p>
-      </article>
-    </div>
-  </div>
+<section id="contact">
+<div class="shot back"><img data-drift src="img/accra.webp" width="2000" height="1238" loading="lazy" alt=""></div>
+<div class="wrap"><h2>Let’s talk</h2>
+<p class="big">If you supervise PhD students, or you’re hiring for data science or research, I’d like to hear from you. I’m open to moving abroad or working remotely.</p>
+<p class="mail"><a id="mail" href="mailto:stevenwezena@gmail.com">stevenwezena@gmail.com</a><button id="copy" type="button">Copy address</button></p>
+<p class="links"><a href="https://www.linkedin.com/in/stephen-wezena-3790492b6">LinkedIn</a><a href="https://github.com/Wayne3615">GitHub</a></p></div>
 </section>
-
-<section class="projects" id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <h2 id="projects-h">Other things I’ve built</h2>
-    <div class="grid">
-      <article>
-        <img src="assets/img/captioning.svg" alt="" width="360" height="160">
-        <h3>Image captioning with attention</h3>
-        <p>A MobileNetV2 encoder reads the picture and an LSTM decoder writes the caption, looking at a different part of the image for each word.</p>
-        <p class="with">MSc coursework, in deep learning</p>
-      </article>
-      <article>
-        <img src="assets/img/diabetes.svg" alt="" width="360" height="160">
-        <h3>Early diabetes prediction</h3>
-        <p>Logistic regression and XGBoost compared with a 1D-CNN and an FT-Transformer on the Pima Indians Diabetes data, which has eight measurements per person.</p>
-        <p class="with">MSc project, team of three</p>
-      </article>
-      <article>
-        <img src="assets/img/parliament.svg" alt="" width="360" height="160">
-        <h3>Who works with whom in Parliament</h3>
-        <p>A network of bill co-sponsorship among Ghana’s 275 Members of Parliament, joined by 4,159 links.</p>
-        <p class="with">MSc coursework, in graph analysis</p>
-      </article>
-      <article>
-        <img src="assets/img/earthquake.svg" alt="" width="360" height="160">
-        <h3>Earthquake detector</h3>
-        <p>Vibration sensors on a microcontroller, with MATLAB filtering to cut false alarms and a light and buzzer for the real ones.</p>
-        <p class="with">BEng final-year project</p>
-      </article>
-      <article>
-        <img src="assets/img/survey.svg" alt="" width="360" height="160">
-        <h3>Ghana health and education survey</h3>
-        <p>An analysis in R of national health and education data, with district maps and regression.</p>
-        <p class="with">MSc project, team of five</p>
-      </article>
-      <article>
-        <img src="assets/img/krestwave.svg" alt="" width="360" height="160">
-        <h3>Krestwave</h3>
-        <p>A social app that ranks content, for Android and the web, built with Flutter and Supabase. I’m the founder, and it’s still in development.</p>
-        <p class="with">Own product</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="experience" id="experience" aria-labelledby="experience-h">
-  <div class="wrap">
-    <h2 id="experience-h">Experience and education</h2>
-    <div class="cv">
-      <div>
-        <h3>Work</h3>
-        <ol>
-          <li><span>October 2025 to now</span><div><h4>Research Assistant, Generation-H Project</h4><p>Household, school and community surveys, data checks, daily field reports, consent form templates and training on data quality.</p></div></li>
-          <li><span>2026</span><div><h4>Research transcriber, health research teams</h4><p>Interviews and focus groups in Twi and English, transcribed and translated for analysis.</p></div></li>
-          <li><span>2023 to now</span><div><h4>IT Teacher, LEAP for Youth (formerly City of God School)</h4><p>Classes from primary 5 to senior high school, the computer lab upgrade, and an Excel tracker for the school’s textbook programme.</p></div></li>
-          <li><span>2021 to 2022</span><div><h4>National Service in engineering and IT, Health TV, Ministry of Health</h4><p>Fault-finding and maintenance on IT systems and broadcast equipment.</p></div></li>
-        </ol>
-      </div>
-      <div>
-        <h3>Education</h3>
-        <ol>
-          <li><span>2025 to 2026</span><div><h4>MSc Data Science, University of Ghana</h4><p>All courses and the thesis are complete, and the degree will be conferred in February 2027. Thesis defended in September 2026, grade A.</p></div></li>
-          <li><span>2017 to 2023</span><div><h4>BEng Electronics and Communications Engineering, All Nations University</h4><p>Circuits, signals, communications and embedded systems.</p></div></li>
-        </ol>
-        <h3>Tools</h3>
-        <dl>
-          <div><dt>Programming</dt><dd>Python, R, SQL, Stata, Git</dd></div>
-          <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, SHAP</dd></div>
-          <div><dt>Statistics</dt><dd>Panel regression, difference-in-differences, randomised trials</dd></div>
-          <div><dt>Satellite data</dt><dd>Google Earth Engine, Sentinel-2, Sentinel-5P</dd></div>
-          <div><dt>Hardware and apps</dt><dd>MATLAB, microcontrollers, Flutter, Supabase, Streamlit</dd></div>
-          <div><dt>Languages</dt><dd>English, Twi, Hausa, Kasem</dd></div>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <h2 id="contact-h">I’m looking for a PhD in AI and machine learning</h2>
-    <p>If you supervise PhD students, or you’re hiring for data science or research, I’d like to hear from you. I’m based in Accra and open to moving abroad or working remotely.</p>
-    <p class="mail"><a href="mailto:stevenwezena@gmail.com" id="mail">stevenwezena@gmail.com</a> <button type="button" id="copy">Copy address</button></p>
-    <p class="also"><a href="https://www.linkedin.com/in/stephen-wezena-3790492b6">LinkedIn</a> <a href="https://github.com/Wayne3615">GitHub</a></p>
-  </div>
-</section>
-
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Satellite data: modified Copernicus Sentinel data, 2019 to 2024, through Google Earth Engine. District outlines: geoBoundaries (CC BY 4.0), merged to the 2012 districts used in the thesis. The project pictures are drawings, not results.</p>
-  </div>
-</footer>
-
-<script src="assets/study-data.js"></script>
-<script src="assets/site.js"></script>
+<footer><p>Pictures: Earth from NASA Blue Marble and Black Marble. Ghana from Copernicus Sentinel-2 data, 2018 to 2026, and the ESA WorldCover 2021 mosaic (CC BY 4.0). Terrain from Copernicus DEM, with heights exaggerated. District outlines from geoBoundaries (CC BY 4.0).</p></footer>
+<script>window.TREND=[0.4167,0.362,0.2996,0.2426,0.1768,0.1365,0.2005,0.2137,0.1399,0.0941,0.1072,0.2546,0.4626,0.3905,0.2295,0.1856,0.1255,0.1489,0.1535,0.1465,0.1105,0.0815,0.1038,0.2065,0.3564,0.288,0.2528,0.1867,0.0707,0.0689,0.265,0.2402,0.2422,0.2122,0.3187,0.488,0.6309,0.5189,0.4685,0.3173,0.3157,0.2751,0.2759,0.2994,0.2351,0.2515,0.2937,0.4542,0.5988,0.5425,0.3286,0.3588,0.2762,0.2374,0.2483,0.3283,0.2506,0.2494,0.3077,0.4491,0.5406,0.5202,0.4033,0.3605,0.4158,0.3098,0.3321,0.3385,0.2498,0.2165,0.3049,0.4567]</script>
+<script src="study-data.js"></script>
+<script src="scenes.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
